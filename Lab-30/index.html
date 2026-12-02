@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 30: Tailwind CSS Tables, SVGs, Transforms, and Interactivity</title>
+    <!-- Tailwind CSS CDN -->
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* 3D Perspective for Exercise 8 */
+        .card-3d-wrap {
+            perspective: 1000px;
+        }
+        .card-3d {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+        }
+        .card-3d:hover {
+            transform: rotateX(15deg) rotateY(-15deg) scale(1.04);
+            box-shadow: 0 25px 40px -10px rgba(99, 102, 241, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased py-10 px-4">
+
+    <div class="max-w-5xl mx-auto space-y-12">
+        <!-- Header -->
+        <header class="text-center pb-8 border-b border-slate-200">
+            <span class="inline-block py-1 px-3 text-xs font-semibold tracking-wider text-rose-600 bg-rose-50 rounded-full uppercase mb-2">Tailwind Practical</span>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Tables, SVGs &amp; Interactivity (Lab 30)</h1>
+            <p class="mt-2 text-slate-600">Demonstrating striped tables, responsive scroll, SVG icons, 3D tilts, transforms, and toggles.</p>
+        </header>
+
+        <!-- 1 & 2. Tables: Simple Striped Table & Responsive Mobile Scrolling (A) -->
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-3">Exercises 1 &amp; 2: Striped &amp; Horizontally Scrollable Responsive Table</span>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="min-w-full divide-y divide-slate-200 text-sm text-left">
+                    <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-xs">
+                        <tr>
+                            <th class="py-3.5 px-4">Lab No</th>
+                            <th class="py-3.5 px-4">Topic Name</th>
+                            <th class="py-3.5 px-4">Technology</th>
+                            <th class="py-3.5 px-4">Status</th>
+                            <th class="py-3.5 px-4 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                        <tr class="even:bg-slate-50 hover:bg-indigo-50/60 transition">
+                            <td class="py-3 px-4 font-bold text-indigo-600">Lab 01-07</td>
+                            <td class="py-3 px-4 font-medium">Core HTML5, Protocols, Semantic Forms &amp; CSS</td>
+                            <td class="py-3 px-4"><span class="bg-orange-100 text-orange-800 text-xs font-semibold px-2.5 py-0.5 rounded">HTML5 / CSS</span></td>
+                            <td class="py-3 px-4"><span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded">Completed</span></td>
+                            <td class="py-3 px-4 text-right"><button class="text-xs text-indigo-600 font-bold hover:underline">Review</button></td>
+                        </tr>
+                        <tr class="even:bg-slate-50 hover:bg-indigo-50/60 transition">
+                            <td class="py-3 px-4 font-bold text-indigo-600">Lab 08-15</td>
+                            <td class="py-3 px-4 font-medium">Div Layouts, Portfolios, Animations &amp; Gradients</td>
+                            <td class="py-3 px-4"><span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">CSS3 Flexbox</span></td>
+                            <td class="py-3 px-4"><span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded">Completed</span></td>
+                            <td class="py-3 px-4 text-right"><button class="text-xs text-indigo-600 font-bold hover:underline">Review</button></td>
+                        </tr>
+                        <tr class="even:bg-slate-50 hover:bg-indigo-50/60 transition">
+                            <td class="py-3 px-4 font-bold text-indigo-600">Lab 16-24</td>
+                            <td class="py-3 px-4 font-medium">Bootstrap 5 Typography, Dashboards &amp; Checkout Forms</td>
+                            <td class="py-3 px-4"><span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded">Bootstrap 5</span></td>
+                            <td class="py-3 px-4"><span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded">Completed</span></td>
+                            <td class="py-3 px-4 text-right"><button class="text-xs text-indigo-600 font-bold hover:underline">Review</button></td>
+                        </tr>
+                        <tr class="even:bg-slate-50 hover:bg-indigo-50/60 transition">
+                            <td class="py-3 px-4 font-bold text-indigo-600">Lab 25-30</td>
+                            <td class="py-3 px-4 font-medium">Tailwind CSS Spacing, Sizing, Layouts, 3D &amp; SVG</td>
+                            <td class="py-3 px-4"><span class="bg-cyan-100 text-cyan-800 text-xs font-semibold px-2.5 py-0.5 rounded">Tailwind CSS</span></td>
+                            <td class="py-3 px-4"><span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded">Completed</span></td>
+                            <td class="py-3 px-4 text-right"><button class="text-xs text-indigo-600 font-bold hover:underline">Review</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3 & 4. SVG Icons with Tailwind Colors & Hover Animation (A & B) -->
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center">
+            <span class="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-4">Exercises 3 &amp; 4: Tailwind Colored SVGs &amp; Animated Hover Transition</span>
+            <div class="flex justify-center items-center gap-12">
+                <!-- SVG Heart -->
+                <div class="group flex flex-col items-center cursor-pointer">
+                    <svg class="w-12 h-12 text-rose-400 group-hover:text-rose-600 group-hover:scale-125 transition-all duration-300 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="text-xs text-slate-400 mt-2">Scale &amp; Red Shift</span>
+                </div>
+
+                <!-- SVG Lightning -->
+                <div class="group flex flex-col items-center cursor-pointer">
+                    <svg class="w-12 h-12 text-amber-400 group-hover:text-amber-500 group-hover:-rotate-12 group-hover:scale-125 transition-all duration-300 fill-current" viewBox="0 0 24 24">
+                        <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
+                    </svg>
+                    <span class="text-xs text-slate-400 mt-2">Rotate &amp; Gold Shift</span>
+                </div>
+
+                <!-- SVG Cloud -->
+                <div class="group flex flex-col items-center cursor-pointer">
+                    <svg class="w-12 h-12 text-sky-400 group-hover:text-sky-600 group-hover:-translate-y-2 transition-all duration-300 fill-current" viewBox="0 0 24 24">
+                        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>
+                    </svg>
+                    <span class="text-xs text-slate-400 mt-2">Float &amp; Blue Shift</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5, 6, 7. Transform Scale, Rotate 45°, Button Press Effect (B) -->
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-4 text-center">Exercises 5, 6, 7: Transforms &amp; Tactile Active Press</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <!-- Scale -->
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="w-16 h-16 mx-auto bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl hover:scale-125 transition-transform duration-300 cursor-pointer shadow-md">
+                        &uarr;
+                    </div>
+                    <span class="text-xs font-semibold text-slate-600 mt-3 block">Hover to Scale 125%</span>
+                </div>
+
+                <!-- Rotate 45 -->
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-200">
+                    <div class="w-16 h-16 mx-auto bg-emerald-600 rounded-xl flex items-center justify-center text-white font-bold text-xl hover:rotate-45 transition-transform duration-300 cursor-pointer shadow-md">
+                        &plus;
+                    </div>
+                    <span class="text-xs font-semibold text-slate-600 mt-3 block">Hover to Rotate 45&deg;</span>
+                </div>
+
+                <!-- Press effect -->
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-center items-center">
+                    <button class="px-6 py-3 bg-rose-600 hover:bg-rose-700 active:scale-90 active:shadow-inner text-white font-bold rounded-xl transition duration-150 shadow-md">
+                        Press Me (active:scale-90)
+                    </button>
+                    <span class="text-xs font-semibold text-slate-600 mt-3 block">Physical Push Down Effect</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Card with 3D Hover Tilt Effect (C) -->
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 text-center">
+            <span class="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-4">Exercise 8: 3D Hover Tilt Card (.perspective-1000)</span>
+            <div class="card-3d-wrap max-w-sm mx-auto">
+                <div class="card-3d bg-gradient-to-tr from-slate-900 to-indigo-950 text-white p-8 rounded-2xl border border-indigo-500/30 shadow-xl cursor-pointer">
+                    <div class="text-3xl mb-2">&#127918;</div>
+                    <h3 class="text-2xl font-black tracking-wide text-indigo-300">Holographic 3D Card</h3>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                        Moves dynamically in three-dimensional space using <code>rotateX</code> and <code>rotateY</code> on cursor hover.
+                    </p>
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-xs font-mono text-cyan-400">
+                        Z-Index Layering Preserved
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9 & 10. Interactive Checkbox Toggle & Hover Dropdown Menu (C) -->
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-4 text-center">Exercises 9 &amp; 10: Toggle Switch &amp; Hover Dropdown</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-2xl mx-auto">
+                <!-- Exercise 9: Toggle Switch -->
+                <div class="flex flex-col items-center">
+                    <span class="text-sm font-bold text-slate-700 mb-3">Interactive Toggle Switch</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" class="sr-only peer" checked>
+                        <div class="w-14 h-8 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-indigo-600"></div>
+                    </label>
+                    <span class="text-xs text-slate-400 mt-2">Uses peer-checked:bg-indigo-600</span>
+                </div>
+
+                <!-- Exercise 10: Hover Dropdown Menu -->
+                <div class="flex flex-col items-center">
+                    <span class="text-sm font-bold text-slate-700 mb-3">Hover Dropdown Menu</span>
+                    <div class="relative group">
+                        <button class="px-5 py-2.5 bg-slate-800 text-white font-medium rounded-xl text-sm flex items-center gap-2 group-hover:bg-indigo-600 transition">
+                            <span>Explore Labs</span> &dtrif;
+                        </button>
+                        <!-- Dropdown panel -->
+                        <div class="absolute left-0 mt-2 w-48 bg-white border border-slate-200 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-20 overflow-hidden">
+                            <a href="#" class="block px-4 py-2.5 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">HTML Basics (1-7)</a>
+                            <a href="#" class="block px-4 py-2.5 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">CSS &amp; Animations (8-15)</a>
+                            <a href="#" class="block px-4 py-2.5 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Bootstrap 5 (16-24)</a>
+                            <a href="#" class="block px-4 py-2.5 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Tailwind CSS (25-30)</a>
+                        </div>
+                    </div>
+                    <span class="text-xs text-slate-400 mt-2">group-hover:visible transition</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
