@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 11 - Part B: Responsive University Portal Layout</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* Top Header */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 25px;
+            border-bottom: 2px solid #ddd;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #0078d7, #00bcf2, #ffb900, #f25022);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #0b3979;
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        /* Layout Container */
+        .main-container {
+            display: flex;
+            min-height: 520px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background-color: #e50914;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #b71c1c;
+        }
+
+        .sidebar-header {
+            background-color: #b71c1c;
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+            text-align: center;
+            padding: 14px 10px;
+            border-bottom: 2px solid #ffe600;
+        }
+
+        .sidebar-item {
+            color: #ffe600;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            padding: 14px 10px;
+            border-bottom: 2px solid #ffe600;
+            text-decoration: none;
+            display: block;
+            background-color: #ff0000;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            padding: 25px;
+            background-color: #fcfcfc;
+        }
+
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .card-img-placeholder {
+            width: 100%;
+            height: 110px;
+            border-radius: 3px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .card-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #111;
+            margin-bottom: 3px;
+        }
+
+        .card-detail {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.3;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0000ff;
+            color: #ffffff;
+            padding: 12px 20px;
+            font-size: 17px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* ================= MEDIA QUERIES ================= */
+        /* Tablet view: 768px - 1024px */
+        @media screen and (max-width: 900px) {
+            .faculty-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .sidebar {
+                width: 200px;
+            }
+        }
+
+        /* Mobile view: < 768px - Stack sidebar on top as a horizontal menu */
+        @media screen and (max-width: 650px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                border-right: none;
+                border-bottom: 2px solid #b71c1c;
+            }
+
+            .sidebar-header {
+                width: 100%;
+            }
+
+            .sidebar-item {
+                flex: 1;
+                font-size: 14px;
+                padding: 10px 5px;
+                border-right: 1px solid #ffe600;
+            }
+
+            .faculty-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-header {
+                justify-content: center;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-around;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="top-header">
+        <div class="logo-box">
+            <div class="logo-icon">&#10070;</div>
+            <strong style="font-size: 18px; color: #333;">Darshan Portal (Responsive)</strong>
+        </div>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#login">Login</a>
+        </nav>
+    </header>
+
+    <!-- Main Section -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">Sidebar</div>
+            <a href="#home" class="sidebar-item">Home</a>
+            <a href="#placement" class="sidebar-item">Placement</a>
+            <a href="#recruitment" class="sidebar-item">Recruitment</a>
+            <a href="#faculty" class="sidebar-item">Faculty</a>
+            <a href="#news" class="sidebar-item">News</a>
+        </aside>
+
+        <!-- Content Grid -->
+        <main class="content">
+            <div class="faculty-grid">
+                <div class="card">
+                    <div class="card-img-placeholder" style="background: linear-gradient(135deg, #f093fb, #f5576c);">Faculty</div>
+                    <div class="card-name">Arjun Bala</div>
+                    <div class="card-detail">BE, MTech (CSE)</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder" style="background: linear-gradient(135deg, #5ee7df, #b490ca);">Faculty</div>
+                    <div class="card-name">Firoz Shreyasiya</div>
+                    <div class="card-detail">BE, ME</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);">Placed</div>
+                    <div class="card-name">Harsh Kansagara</div>
+                    <div class="card-detail">L&amp;T PVT LTD &bull; 4.5 Lac</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img-placeholder" style="background: linear-gradient(135deg, #a1c4fd, #c2e9fb);">Placed</div>
+                    <div class="card-name">Shyam Kantesariya</div>
+                    <div class="card-detail">TCS &bull; 3.2 Lac</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        &copy;Darshan University-Rajkot (Responsive Layout)
+    </footer>
+
+</body>
+</html>

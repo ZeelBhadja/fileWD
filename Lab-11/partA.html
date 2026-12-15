@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 11 - Part A: Responsive Layout of Practical 8 (Part A)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #bfe5f7;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .screen-badge {
+            margin-bottom: 15px;
+            background: #1e293b;
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* Responsive Wrapper */
+        .wrapper {
+            width: 100%;
+            max-width: 1100px;
+            background-color: #ff9900;
+            border: 2px solid #555;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background-color: #800060;
+            color: #ffffff;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .main-container {
+            flex: 1;
+            display: flex;
+            padding: 25px 20px;
+            gap: 40px;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .content-label {
+            color: #000000;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .entry-box {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 14px 18px;
+            font-size: 18px;
+            font-weight: 500;
+            border-radius: 2px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex: 1.2;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 25px;
+            font-size: 22px;
+            font-weight: 500;
+            border-radius: 2px;
+            min-height: 220px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0000ff;
+            color: #ffffff;
+            padding: 12px 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* ================= MEDIA QUERIES ================= */
+        /* Tablet view: stacked columns or adjusted padding */
+        @media screen and (max-width: 820px) {
+            .main-container {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px;
+            }
+
+            .sidebar {
+                min-height: 120px;
+            }
+        }
+
+        /* Mobile view: small text and compact entries */
+        @media screen and (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+
+            .header {
+                font-size: 16px;
+                padding: 10px;
+            }
+
+            .entry-box {
+                font-size: 15px;
+                padding: 10px;
+            }
+
+            .sidebar {
+                font-size: 18px;
+                padding: 15px;
+            }
+
+            .footer {
+                font-size: 14px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-badge">
+        &diams; Resize browser to test Media Queries (Desktop &rarr; Tablet &rarr; Mobile)
+    </div>
+
+    <div class="wrapper">
+        <div class="header">
+            Page<br>Header
+        </div>
+
+        <div class="main-container">
+            <div class="content-area">
+                <div class="content-label">Content</div>
+                <div class="entry-box">Entry 1</div>
+                <div class="entry-box">Entry 2</div>
+                <div class="entry-box">Entry 3</div>
+            </div>
+
+            <div class="sidebar">
+                Sidebar
+            </div>
+        </div>
+
+        <div class="footer">
+            &copy;Darshan University-Rajkot
+        </div>
+    </div>
+
+</body>
+</html>
