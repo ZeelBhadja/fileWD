@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Admin Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#eef2f6;
+    overflow-x:hidden;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:240px;
+    min-height:100vh;
+    background:#243344;
+    color:white;
+}
+
+.sidebar h4{
+    padding:20px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.sidebar a{
+    display:block;
+    color:#d7dde4;
+    text-decoration:none;
+    padding:12px 25px;
+}
+
+.sidebar a:hover{
+    background:#31465c;
+    color:white;
+}
+
+.sidebar .active{
+    background:#31465c;
+}
+
+/* Top Navbar */
+
+.topbar{
+    background:white;
+    height:65px;
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+
+/* Card */
+
+.card{
+    border:none;
+    box-shadow:0 0 15px rgba(0,0,0,.08);
+}
+
+.table tbody tr:hover{
+    background:#fff9d7;
+}
+
+.badge{
+    font-size:12px;
+}
+
+.action i{
+    cursor:pointer;
+    margin:0 8px;
+}
+
+.action i:hover{
+    color:#0d6efd;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="d-flex">
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h4>Open Admin</h4>
+
+<div class="px-3 mb-3">
+<input class="form-control form-control-sm" placeholder="Search">
+</div>
+
+<a href="#"><i class="bi bi-speedometer2"></i> Dashboard</a>
+
+<a class="active" href="#"><i class="bi bi-file-earmark"></i> Pages</a>
+
+<a href="#"><i class="bi bi-person"></i> Admin</a>
+
+<a href="#"><i class="bi bi-people"></i> Helpers</a>
+
+<a href="#"><i class="bi bi-images"></i> Media Manager</a>
+
+<a href="#"><i class="bi bi-gear"></i> Config</a>
+
+<a href="#"><i class="bi bi-code-slash"></i> API Tester</a>
+
+<a href="#"><i class="bi bi-window"></i> Page Designer</a>
+
+</div>
+
+<!-- Content -->
+
+<div class="flex-grow-1">
+
+<!-- Navbar -->
+
+<nav class="navbar topbar px-4">
+
+<i class="bi bi-list fs-4"></i>
+
+<div class="ms-auto">
+
+<i class="bi bi-person-circle fs-4"></i>
+
+<span class="ms-2">Administrator</span>
+
+</div>
+
+</nav>
+
+<div class="container-fluid p-4">
+
+<div class="d-flex justify-content-between">
+
+<h3>Page List</h3>
+
+<nav>
+
+Home /
+<strong>Pages</strong>
+
+</nav>
+
+</div>
+
+<div class="card mt-3">
+
+<div class="card-header bg-white">
+
+<button class="btn btn-success btn-sm">
+<i class="bi bi-plus"></i> New
+</button>
+
+<button class="btn btn-primary btn-sm">
+2 Items Selected
+</button>
+
+<button class="btn btn-info btn-sm text-white">
+Filter
+</button>
+
+<button class="btn btn-danger btn-sm">
+Report
+</button>
+
+<div class="float-end">
+
+<button class="btn btn-primary btn-sm">
+<i class="bi bi-download"></i> Export
+</button>
+
+<button class="btn btn-primary btn-sm">
+<i class="bi bi-grid"></i>
+</button>
+
+</div>
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table align-middle">
+
+<thead>
+
+<tr>
+
+<th><input type="checkbox"></th>
+
+<th>ID</th>
+
+<th>Title</th>
+
+<th>Date</th>
+
+<th>Tags</th>
+
+<th>Star</th>
+
+<th>Created</th>
+
+<th>Updated</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td><input type="checkbox"></td>
+
+<td>1</td>
+
+<td>Homepage</td>
+
+<td>2022-06-25</td>
+
+<td>
+
+<span class="badge bg-success">New</span>
+
+<span class="badge bg-primary">Special</span>
+
+</td>
+
+<td><i class="bi bi-star text-warning"></i></td>
+
+<td>2022-02-17</td>
+
+<td>2022-06-25</td>
+
+<td class="action">
+
+<i class="bi bi-pencil"></i>
+
+<i class="bi bi-eye"></i>
+
+<i class="bi bi-trash"></i>
+
+</td>
+
+</tr>
+
+<tr class="table-warning">
+
+<td><input type="checkbox" checked></td>
+
+<td>2</td>
+
+<td>Blog</td>
+
+<td>2022-06-25</td>
+
+<td>
+
+<span class="badge bg-success">New</span>
+
+</td>
+
+<td><i class="bi bi-star text-warning"></i></td>
+
+<td>2022-06-25</td>
+
+<td>2022-06-25</td>
+
+<td class="action">
+
+<i class="bi bi-pencil"></i>
+
+<i class="bi bi-eye"></i>
+
+<i class="bi bi-trash"></i>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><input type="checkbox"></td>
+
+<td>3</td>
+
+<td>About Us</td>
+
+<td>2022-06-25</td>
+
+<td>
+
+<span class="badge bg-secondary">Info</span>
+
+</td>
+
+<td><i class="bi bi-star text-warning"></i></td>
+
+<td>2022-06-25</td>
+
+<td>2022-06-25</td>
+
+<td class="action">
+
+<i class="bi bi-pencil"></i>
+
+<i class="bi bi-eye"></i>
+
+<i class="bi bi-trash"></i>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td><input type="checkbox"></td>
+
+<td>4</td>
+
+<td>Contact</td>
+
+<td>2022-06-25</td>
+
+<td>
+
+<span class="badge bg-dark">Code</span>
+
+<span class="badge bg-success">Special</span>
+
+</td>
+
+<td><i class="bi bi-star text-warning"></i></td>
+
+<td>2022-06-25</td>
+
+<td>2022-06-25</td>
+
+<td class="action">
+
+<i class="bi bi-pencil"></i>
+
+<i class="bi bi-eye"></i>
+
+<i class="bi bi-trash"></i>
+
+</td>
+
+</tr>
+
+<tr class="table-warning">
+
+<td><input type="checkbox" checked></td>
+
+<td>5</td>
+
+<td>Clients</td>
+
+<td>2022-06-25</td>
+
+<td>
+
+<span class="badge bg-success">Special</span>
+
+</td>
+
+<td><i class="bi bi-star text-warning"></i></td>
+
+<td>2022-06-25</td>
+
+<td>2022-06-25</td>
+
+<td class="action">
+
+<i class="bi bi-pencil"></i>
+
+<i class="bi bi-eye"></i>
+
+<i class="bi bi-trash"></i>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="card-footer bg-white d-flex justify-content-between">
+
+<div>
+
+Showing 1 to 5 of 5 entries
+
+</div>
+
+<nav>
+
+<ul class="pagination pagination-sm mb-0">
+
+<li class="page-item disabled">
+
+<a class="page-link">Previous</a>
+
+</li>
+
+<li class="page-item active">
+
+<a class="page-link">1</a>
+
+</li>
+
+<li class="page-item">
+
+<a class="page-link">Next</a>
+
+</li>
+
+</ul>
+
+</nav>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
