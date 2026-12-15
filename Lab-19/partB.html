@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 19 - Part B: Modern Split-Card Login Screen</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background-color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 820px;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        /* Left Decorative Side matching screenshot */
+        .card-left {
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 50px 40px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-left::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -20%;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card-left::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .company-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.85;
+            margin-bottom: 40px;
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .welcome-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            opacity: 0.8;
+            max-width: 320px;
+        }
+
+        /* Right Form Side */
+        .card-right {
+            padding: 50px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .form-subtext {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 35px;
+            line-height: 1.4;
+        }
+
+        .custom-field {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .custom-field:focus {
+            background-color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .submit-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 13px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card row g-0">
+        <!-- Left Banner -->
+        <div class="col-md-6 card-left">
+            <div>
+                <div class="company-pill">
+                    <i class="bi bi-shield-check"></i> Company Name
+                </div>
+                <span class="small opacity-75 d-block">Nice to see you again</span>
+                <h1 class="welcome-title">WELCOME BACK</h1>
+                <hr style="width: 50px; height: 3px; background: white; opacity: 1; border: none; margin: 15px 0;">
+                <p class="welcome-desc">
+                    Access your personalized student portal, view timetable records, submit assignments, and stay connected with instructors.
+                </p>
+            </div>
+            <div class="small opacity-50">
+                &copy; Designed for Web Designing Practicals
+            </div>
+        </div>
+
+        <!-- Right Form -->
+        <div class="col-md-6 card-right">
+            <h2 class="form-heading">Login Account</h2>
+            <p class="form-subtext">Enter your credentials below to access your dashboard securely.</p>
+
+            <form>
+                <input type="email" class="form-control custom-field" placeholder="Email ID" required>
+                <input type="password" class="form-control custom-field" placeholder="Password" required>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="keepSigned">
+                        <label class="form-check-label small text-muted" for="keepSigned">
+                            Keep me signed in
+                        </label>
+                    </div>
+                    <a href="#" class="small text-decoration-none text-muted">Already a member?</a>
+                </div>
+
+                <button type="submit" class="w-100 submit-btn">SUBSCRIBE</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
