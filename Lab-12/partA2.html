@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 12 - Part B: CSS Radial Gradient</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+        }
+
+        h2 {
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        p {
+            color: #64748b;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        /* The Radial Gradient Box matching p9_2_Image50.jpg */
+        .radial-box {
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+            border-radius: 6px;
+            /* Radial Gradient: Center Red -> Yellow -> Outer Green */
+            background: radial-gradient(circle, #ff0000 0%, #ffff00 45%, #22c55e 75%, #15803d 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .code-snippet {
+            margin-top: 25px;
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>CSS Radial Gradient (Lab 12 Part B)</h2>
+        <p>Concentric radial color spectrum: Red center, Yellow middle, Green perimeter</p>
+
+        <div class="radial-box"></div>
+
+        <div class="code-snippet">
+            background: radial-gradient(circle, #ff0000 0%, #ffff00 45%, #22c55e 75%, #15803d 100%);
+        </div>
+    </div>
+
+</body>
+</html>

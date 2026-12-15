@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 12 - Part C: CSS Modern Gradient Swatches Gallery</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Deep Navy Blue background matching manual image p9_3_Image51.jpg */
+        body {
+            background-color: #050542;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        p.subtitle {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 35px;
+        }
+
+        /* 3-column by 5-row Grid Layout */
+        .swatch-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 160px);
+            gap: 24px;
+        }
+
+        /* Individual gradient cards */
+        .swatch-card {
+            width: 160px;
+            height: 95px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+        }
+
+        .swatch-card:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(255,255,255,0.15);
+        }
+
+        /* 15 Palettes accurately mapped from p9_3_Image51.jpg */
+        /* Row 1 */
+        .g1 { background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #c471ed 100%); }
+        .g2 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 50%, #4facfe 100%); }
+        .g3 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+
+        /* Row 2 */
+        .g4 { background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); }
+        .g5 { background: linear-gradient(135deg, #c471ed 0%, #f64f59 100%); }
+        .g6 { background: linear-gradient(135deg, #f12711 0%, #f5af19 100%); }
+
+        /* Row 3 */
+        .g7 { background: linear-gradient(135deg, #b224ef 0%, #7579ff 100%); }
+        .g8 { background: linear-gradient(135deg, #ffe000 0%, #799f0c 100%); }
+        .g9 { background: linear-gradient(135deg, #f857a6 0%, #ff5858 100%); }
+
+        /* Row 4 */
+        .g10 { background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); }
+        .g11 { background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%); }
+        .g12 { background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%); }
+
+        /* Row 5 */
+        .g13 { background: linear-gradient(135deg, #e6b980 0%, #eacda3 100%); }
+        .g14 { background: linear-gradient(135deg, #654ea3 0%, #eaafc8 100%); }
+        .g15 { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+
+        @media (max-width: 600px) {
+            .swatch-grid {
+                grid-template-columns: repeat(2, 140px);
+            }
+            .swatch-card {
+                width: 140px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CSS Gradient Swatches Gallery</h1>
+    <p class="subtitle">15 Vibrant Linear &amp; Multi-Stop CSS Gradients (Lab 12 Part C)</p>
+
+    <div class="swatch-grid">
+        <div class="swatch-card g1" title="Cyan to Purple"></div>
+        <div class="swatch-card g2" title="Aqua to Ocean Blue"></div>
+        <div class="swatch-card g3" title="Sunset Gold"></div>
+
+        <div class="swatch-card g4" title="Warm Rose"></div>
+        <div class="swatch-card g5" title="Lavender Ruby"></div>
+        <div class="swatch-card g6" title="Flame Orange"></div>
+
+        <div class="swatch-card g7" title="Neon Violet"></div>
+        <div class="swatch-card g8" title="Citrus Sun"></div>
+        <div class="swatch-card g9" title="Berry Coral"></div>
+
+        <div class="swatch-card g10" title="Fresh Lime"></div>
+        <div class="swatch-card g11" title="Pastel Blush"></div>
+        <div class="swatch-card g12" title="Crimson Peach"></div>
+
+        <div class="swatch-card g13" title="Silk Sand"></div>
+        <div class="swatch-card g14" title="Royal Plum"></div>
+        <div class="swatch-card g15" title="Emerald Mint"></div>
+    </div>
+
+</body>
+</html>
