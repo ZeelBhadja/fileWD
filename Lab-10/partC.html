@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 10 - Part C: Bouncing Screensaver Animation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            padding: 15px 25px;
+            background: rgba(20, 20, 20, 0.9);
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .top-bar h2 {
+            font-size: 18px;
+            color: #38bdf8;
+        }
+
+        .top-bar span {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        /* Screensaver Viewport Stage */
+        .stage {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* 2D Bouncing DVD-style Screensaver Box */
+        .screensaver-box {
+            position: absolute;
+            width: 140px;
+            height: 70px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 0 25px currentColor;
+
+            /* Two independent 1D linear animations along X and Y axes simulate true bouncing */
+            animation: bounceX 6.3s linear infinite alternate,
+                       bounceY 4.1s linear infinite alternate,
+                       colorShift 10s ease-in-out infinite;
+        }
+
+        /* Horizontal oscillation */
+        @keyframes bounceX {
+            0% { left: 0px; }
+            100% { left: calc(100% - 140px); }
+        }
+
+        /* Vertical oscillation with different prime period produces realistic screen bounce */
+        @keyframes bounceY {
+            0% { top: 0px; }
+            100% { top: calc(100% - 70px); }
+        }
+
+        /* Color shift on impact */
+        @keyframes colorShift {
+            0% { background-color: #ef4444; color: #ffffff; }
+            20% { background-color: #3b82f6; color: #ffffff; }
+            40% { background-color: #10b981; color: #ffffff; }
+            60% { background-color: #f59e0b; color: #ffffff; }
+            80% { background-color: #8b5cf6; color: #ffffff; }
+            100% { background-color: #ef4444; color: #ffffff; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <h2>Lab 10 Part C: CSS Bouncing Screensaver</h2>
+        <span>Pure CSS Multi-Axis Keyframe Bounce &amp; Dynamic Color Cycling</span>
+    </div>
+
+    <div class="stage">
+        <div class="screensaver-box">
+            DVD
+        </div>
+    </div>
+
+</body>
+</html>
