@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 25: Tailwind CSS Typography and Spacing</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased py-10 px-4">
+
+    <div class="max-w-5xl mx-auto space-y-12">
+        <!-- Page Title -->
+        <header class="text-center pb-8 border-b border-slate-200">
+            <span class="inline-block py-1 px-3 text-xs font-semibold tracking-wider text-indigo-600 bg-indigo-50 rounded-full uppercase mb-2">Tailwind Practical</span>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Typography &amp; Spacing Classes (Lab 25)</h1>
+            <p class="mt-2 text-slate-600">Demonstrating all 10 exercises from the manual with clean utility classes.</p>
+        </header>
+
+        <!-- 1. Centered Blog Title with Subtitle (A) -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 block">Exercise 1</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">The Modern Landscape of Web Architecture</h2>
+            <p class="mt-3 text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
+                Exploring utility-first frameworks, accessible design tokens, and modular frontend patterns.
+            </p>
+        </section>
+
+        <!-- 2. Card with Heading, Paragraph, and Button (A) -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 max-w-md mx-auto">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 block">Exercise 2</span>
+            <div class="space-y-4">
+                <h3 class="text-xl font-bold text-slate-900">Interactive Design Systems</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Build reusable component libraries with strict padding scales, responsive margin anchors, and predictable vertical rhythm.
+                </p>
+                <button class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg text-sm transition shadow-sm">
+                    Read Case Study
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. Pricing Card with Highlighted Larger Price (A) -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-indigo-100 max-w-md mx-auto text-center ring-2 ring-indigo-600/10">
+            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mb-1 block">Exercise 3</span>
+            <h3 class="text-lg font-semibold text-slate-900">Pro Developer Plan</h3>
+            <div class="my-6">
+                <span class="text-5xl font-black text-slate-900 tracking-tight">$49</span>
+                <span class="text-slate-500 text-sm font-medium"> / month</span>
+            </div>
+            <p class="text-slate-600 text-sm mb-6">Unlimited build hours, priority support, and team analytics.</p>
+            <button class="w-full py-3 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm transition shadow-md shadow-indigo-200">
+                Start 14-Day Trial
+            </button>
+        </section>
+
+        <!-- 4. Quote in Italic with Comfortable Reading Line-height (B) -->
+        <section class="bg-slate-900 text-white p-8 rounded-2xl shadow-md max-w-2xl mx-auto">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 block">Exercise 4</span>
+            <blockquote class="italic text-xl text-slate-200 leading-loose border-l-4 border-indigo-400 pl-6 my-4">
+                "Simplicity is about subtracting the obvious and adding the meaningful. In software and interface design, typography carries 95% of human connection."
+            </blockquote>
+            <cite class="text-sm font-medium text-indigo-300 block text-right mt-2">&mdash; John Maeda, The Laws of Simplicity</cite>
+        </section>
+
+        <!-- 5. Simple Nav Links with Equal Spacing (B) -->
+        <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 block text-center">Exercise 5</span>
+            <nav class="flex justify-center items-center gap-8 py-2">
+                <a href="#" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">Overview</a>
+                <a href="#" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">Curriculum</a>
+                <a href="#" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">Resources</a>
+                <a href="#" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition">Instructors</a>
+                <a href="#" class="text-sm font-medium text-indigo-600 font-semibold transition">Portal &rarr;</a>
+            </nav>
+        </section>
+
+        <!-- 6. User Name, Role, Description with Vertical Spacing (B) -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 max-w-md mx-auto text-center">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 block">Exercise 6</span>
+            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white text-2xl font-bold mb-4 shadow-md">
+                AP
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">Aarav Patel</h3>
+            <p class="text-sm font-semibold text-indigo-600 uppercase tracking-wider mt-1 mb-3">Lead Frontend Architect</p>
+            <p class="text-sm text-slate-600 leading-relaxed max-w-xs mx-auto">
+                Specializing in responsive CSS architecture, reactive component frameworks, and web performance optimization.
+            </p>
+        </section>
+
+        <!-- 7. Page Displaying All Heading Styles (H1 - H6) (A) -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 block">Exercise 7: Heading Hierarchy</span>
+            <div class="space-y-4 border-l-2 border-slate-200 pl-6">
+                <div>
+                    <h1 class="text-4xl font-extrabold text-slate-900">Heading 1 (.text-4xl .font-extrabold)</h1>
+                    <span class="text-xs text-slate-400">Used for primary page titles</span>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-800">Heading 2 (.text-3xl .font-bold)</h2>
+                    <span class="text-xs text-slate-400">Major module section titles</span>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-800">Heading 3 (.text-2xl .font-semibold)</h3>
+                    <span class="text-xs text-slate-400">Card &amp; widget containers</span>
+                </div>
+                <div>
+                    <h4 class="text-xl font-medium text-slate-700">Heading 4 (.text-xl .font-medium)</h4>
+                    <span class="text-xs text-slate-400">Sub-headings and categories</span>
+                </div>
+                <div>
+                    <h5 class="text-lg font-medium text-slate-700">Heading 5 (.text-lg .font-medium)</h5>
+                    <span class="text-xs text-slate-400">Secondary labels</span>
+                </div>
+                <div>
+                    <h6 class="text-base font-normal text-slate-600">Heading 6 (.text-base .font-normal)</h6>
+                    <span class="text-xs text-slate-400">Smallest hierarchical label</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Newsletter Signup Box with Proper Spacing (B) -->
+        <section class="bg-indigo-50 p-8 rounded-2xl border border-indigo-100 max-w-xl mx-auto text-center">
+            <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-1 block">Exercise 8</span>
+            <h3 class="text-2xl font-bold text-slate-900">Subscribe to Weekly Tech Digest</h3>
+            <p class="text-sm text-slate-600 mt-2 mb-6">Stay informed on Web Standards, CSS Tricks, and industry benchmarks.</p>
+            <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email address" class="flex-1 px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <button type="submit" class="py-2.5 px-6 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg text-sm transition">
+                    Subscribe
+                </button>
+            </form>
+        </section>
+
+        <!-- 9. Two Long Text Paragraphs Side by Side (B) -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 block">Exercise 9</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-slate-600 leading-relaxed text-justify">
+                <p>
+                    Cascading Style Sheets (CSS) represent the core visual presentation language of the World Wide Web. By segregating structural markup in HTML from expressive visual declarations, developers achieve complete programmatic control over color schemas, dynamic typographic scales, fluid grid layouts, and cross-device media queries.
+                </p>
+                <p>
+                    Modern utility-first systems like Tailwind CSS encapsulate this philosophy into low-level composable atomic classes. Instead of writing monolithic custom stylesheet rules with unpredictable cascading side-effects, engineers construct responsive interfaces directly in HTML templates with strict design token constraints.
+                </p>
+            </div>
+        </section>
+
+        <!-- 10. Product Title, Short Description, Features List (C) -->
+        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 max-w-lg mx-auto">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 block">Exercise 10</span>
+            <div class="space-y-4">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-900">Mechanical Keyboard Pro</h3>
+                        <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">In Stock</span>
+                    </div>
+                    <span class="text-2xl font-extrabold text-slate-900">$129</span>
+                </div>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Custom gasket-mounted wireless mechanical keyboard featuring hot-swappable switches and per-key RGB backlighting.
+                </p>
+                <div class="border-t border-slate-100 pt-4">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Key Features</h4>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li class="flex items-center gap-2"><span class="text-indigo-600 font-bold">&check;</span> CNC Aluminum top chassis</li>
+                        <li class="flex items-center gap-2"><span class="text-indigo-600 font-bold">&check;</span> Multi-device Bluetooth 5.2 &amp; 2.4GHz</li>
+                        <li class="flex items-center gap-2"><span class="text-indigo-600 font-bold">&check;</span> 4000mAh battery offering 200 hours usage</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
